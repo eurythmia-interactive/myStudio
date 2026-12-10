@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/ui/Navigation.astro';
+import Footer from '../../components/ui/Footer.astro';
+import Label from '../../components/ui/Label.astro';
+import Heading from '../../components/ui/Heading.astro';
+import Body from '../../components/ui/Body.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Stat from '../../components/ui/Stat.astro';
+import ImageGallery from '../../components/ui/ImageGallery.astro';
+import SmoothScroll from '../../components/ui/SmoothScroll.astro';
+import { getCollection } from 'astro:content';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await project.render();
+---
+<BaseLayout title={`${data.title} — Studio`}>
+  <SmoothScroll />
+  <Navigation />
+
+  <main class="pt-32 pb-22">
+    <!-- Hero Section -->
+    <section class="px-6 mb-16">
+      <div class="max-w-5xl mx-auto space-y-8">
+        <Label>{data.category}</Label>
+        <Heading level={1}>{data.title}</Heading>
+        <Body size="lg" muted>{data.description}</Body>
+
+        <!-- Meta Info -->
+        <div class="flex flex-wrap gap-6 pt-4">
+          {data.client && (
+            <div>
+              <Label as="p" class="mb-1 block">{t(locale, 'workDetail.client')}</Label>
+              <Body>{data.client}</Body>
+            </div>
+          )}
+          {data.venue && (
+            <div>
+              <Label as="p" class="mb-1 block">{t(locale, 'workDetail.venue')}</Label>
+              <Body>{data.venue}</Body>
+            </div>
+          )}
+          {data.city && (
+            <div>
+              <Label as="p" class="mb-1 block">{t(locale, 'workDetail.city')}</Label>
+              <Body>{data.city}</Body>
+            </div>
+          )}
+          <div>
+            <Label as="p" class="mb-1 block">{t(locale, 'workDetail.year')}</Label>
+            <Body>{data.year}</Body>
+          </div>
+          {data.runDuration && (
+            <div>
+              <Label as="p" class="mb-1 block">{t(locale, 'workDetail.runDuration')}</Label>
+              <Body>{data.runDuration}</Body>
+            </div>
+          )}
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="pt-4">
+          <Label as="p" class="mb-3 block">{t(locale, 'workDetail.techStack')}</Label>
+          <div class="flex flex-wrap gap-2">
+            {data.techStack.map((tech) => (
+              <Badge>{tech}</Badge>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Image -->
+    <section class="px-6 mb-22">
+      <div class="max-w-7xl mx-auto">
+        <img
+          src={data.image}
+          alt={data.title}
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- Stats -->
+    {data.stats && data.stats.length > 0 && (
+      <section class="px-6 mb-22">
+        <div class="max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            {data.stats.map((stat) => (
+              <Stat value={stat.value} label={stat.label} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Content -->
+    <section class="px-6 mb-22">
+      <div class="max-w-3xl mx-auto prose prose-invert">
+        <Content />
+      </div>
+    </section>
+
+    <!-- Challenge / Solution / Outcome -->
+    {(data.challenge || data.solution || data.outcome) && (
+      <section class="px-6 mb-22">
+        <div class="max-w-5xl mx-auto space-y-12">
+          {data.challenge && (
+            <div class="space-y-4">
+              <Label>{t(locale, 'workDetail.challenge')}</Label>
+              <Body>{data.challenge}</Body>
+            </div>
+          )}
+          {data.solution && (
+            <div class="space-y-4">
+              <Label>{t(locale, 'workDetail.solution')}</Label>
+              <Body>{data.solution}</Body>
+            </div>
+          )}
+          {data.outcome && (
+            <div class="space-y-4">
+              <Label>{t(locale, 'workDetail.outcome')}</Label>
+              <Body>{data.outcome}</Body>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- Reliability -->
+    {data.reliability && (
+      <section class="px-6 mb-22">
+        <div class="max-w-5xl mx-auto">
+          <div class="space-y-4">
+            <Label>{t(locale, 'workDetail.reliability')}</Label>
+            <Body>{data.reliability}</Body>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Credits -->
+    {data.credits && data.credits.length > 0 && (
+      <section class="px-6 mb-22">
+        <div class="max-w-5xl mx-auto">
+          <Label class="mb-6 block">{t(locale, 'workDetail.credits')}</Label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {data.credits.map((credit) => (
+              <div class="flex justify-between items-baseline border-b border-border pb-2">
+                <Body>{credit.name}</Body>
+                <Body muted class="text-sm">{credit.role}</Body>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer />
+</BaseLayout>

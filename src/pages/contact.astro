@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/ui/Navigation.astro';
+import Footer from '../components/ui/Footer.astro';
+import ContactForm from '../components/ui/ContactForm.astro';
+import Heading from '../components/ui/Heading.astro';
+import Body from '../components/ui/Body.astro';
+import Label from '../components/ui/Label.astro';
+import Link from '../components/ui/Link.astro';
+import SmoothScroll from '../components/ui/SmoothScroll.astro';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+<BaseLayout title={t(locale, 'meta.contactTitle')}>
+  <SmoothScroll />
+  <Navigation />
+
+  <main class="pt-32 pb-22 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Contact Info -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="space-y-4">
+            <Label>{t(locale, 'contactPage.label')}</Label>
+            <Heading level={1}>{t(locale, 'contactPage.title')}</Heading>
+            <Body muted>
+              {t(locale, 'contactPage.description')}
+            </Body>
+          </div>
+
+          <div class="space-y-6 pt-4">
+            <div class="space-y-2">
+              <Label>{t(locale, 'contactPage.emailLabel')}</Label>
+              <Link href="mailto:hello@studio.com" variant="accent">
+                hello@studio.com
+              </Link>
+            </div>
+
+            <div class="space-y-2">
+              <Label>{t(locale, 'contactPage.locationLabel')}</Label>
+              <Body>{t(locale, 'contactPage.locationValue')}</Body>
+              <Body muted>{t(locale, 'contactPage.locationNote')}</Body>
+            </div>
+
+            <div class="space-y-2">
+              <Label>{t(locale, 'contactPage.socialLabel')}</Label>
+              <div class="flex flex-col space-y-2">
+                <Link href="https://linkedin.com" external variant="accent">LinkedIn</Link>
+                <Link href="https://instagram.com" external variant="accent">Instagram</Link>
+                <Link href="https://vimeo.com" external variant="accent">Vimeo</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-7">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

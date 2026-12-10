@@ -1,0 +1,26 @@
+---
+/**
+ * Label — small, tracked-out, uppercase text.
+ * Used for category tags, section eyebrows, metadata.
+ *
+ * Props:
+ *   as?: 'span' | 'p' | 'label' — HTML tag to render
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  as?: 'span' | 'p' | 'label';
+  class?: string;
+}
+
+const { as: Tag = 'span', class: className } = Astro.props;
+const classes = cn(
+  'font-mono text-label uppercase text-text-muted',
+  className
+);
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>

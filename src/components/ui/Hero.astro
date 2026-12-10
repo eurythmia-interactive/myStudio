@@ -1,0 +1,48 @@
+---
+/**
+ * Hero — main landing section with scroll animations.
+ *
+ * Props:
+ *   label?: string — small uppercase label above headline
+ *   title?: string — main headline
+ *   subtitle?: string — paragraph below headline
+ *   ctaText?: string — call-to-action button text
+ *   ctaHref?: string — call-to-action link
+ *   scrollLabel?: string — scroll indicator text
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import HeroReact from '../interactive/Hero.tsx';
+
+interface Props {
+  label?: string;
+  title?: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  scrollLabel?: string;
+  class?: string;
+}
+
+const {
+  label,
+  title,
+  subtitle,
+  ctaText,
+  ctaHref,
+  scrollLabel,
+  class: className,
+} = Astro.props;
+---
+
+<div class={cn('', className)}>
+  <HeroReact
+    client:load
+    label={label}
+    title={title}
+    subtitle={subtitle}
+    ctaText={ctaText}
+    ctaHref={ctaHref}
+    scrollLabel={scrollLabel}
+  />
+</div>

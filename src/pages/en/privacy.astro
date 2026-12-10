@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/ui/Navigation.astro';
+import Footer from '../../components/ui/Footer.astro';
+import Heading from '../../components/ui/Heading.astro';
+import Body from '../../components/ui/Body.astro';
+import Label from '../../components/ui/Label.astro';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+<BaseLayout title={t(locale, 'meta.privacyTitle')}>
+  <Navigation />
+  <main class="pt-32 pb-22 px-6">
+    <div class="max-w-3xl mx-auto space-y-12">
+      <div class="space-y-4">
+        <Label>{t(locale, 'privacy.label')}</Label>
+        <Heading level={1}>{t(locale, 'privacy.title')}</Heading>
+      </div>
+
+      <div class="space-y-8">
+        <section class="space-y-4">
+          <Heading level={2}>{t(locale, 'privacy.intro.title')}</Heading>
+          <Body muted>{t(locale, 'privacy.intro.text')}</Body>
+        </section>
+
+        <section class="space-y-4">
+          <Heading level={2}>{t(locale, 'privacy.data.title')}</Heading>
+          <Body muted>{t(locale, 'privacy.data.text')}</Body>
+        </section>
+
+        <section class="space-y-4">
+          <Heading level={2}>{t(locale, 'privacy.contact.title')}</Heading>
+          <Body muted>{t(locale, 'privacy.contact.text')}</Body>
+        </section>
+
+        <section class="space-y-4">
+          <Heading level={2}>{t(locale, 'privacy.rights.title')}</Heading>
+          <Body muted>{t(locale, 'privacy.rights.text')}</Body>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

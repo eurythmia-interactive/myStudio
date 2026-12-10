@@ -1,0 +1,32 @@
+---
+/**
+ * Badge — small tag for tech stack, categories, status.
+ *
+ * Props:
+ *   variant?: 'default' | 'accent' | 'outline'
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  variant?: 'default' | 'accent' | 'outline';
+  class?: string;
+}
+
+const { variant = 'default', class: className } = Astro.props;
+
+const baseClasses =
+  'inline-flex items-center font-mono text-ui-xs uppercase tracking-wider px-2.5 py-1 border';
+
+const variantClasses = {
+  default: 'bg-bg-raised border-border text-text-muted',
+  accent: 'bg-accent/10 border-accent/30 text-accent-ink',
+  outline: 'bg-transparent border-border-strong text-text',
+};
+
+const classes = cn(baseClasses, variantClasses[variant], className);
+---
+
+<span class={classes}>
+  <slot />
+</span>

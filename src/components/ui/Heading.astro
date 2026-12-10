@@ -1,0 +1,33 @@
+---
+/**
+ * Heading — editorial serif display text.
+ *
+ * Props:
+ *   level: 1 | 2 | 3 | 4 | 5 | 6 — semantic level AND visual size
+ *   class?: string — additional Tailwind classes (merged safely)
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  class?: string;
+}
+
+const { level, class: className } = Astro.props;
+
+const sizeMap: Record<Props['level'], string> = {
+  1: 'font-display text-display-xl tracking-tight',
+  2: 'font-display text-display-lg tracking-tight',
+  3: 'font-display text-display-md',
+  4: 'font-display text-ui-lg',
+  5: 'font-sans text-ui-base font-medium',
+  6: 'font-sans text-ui-sm font-medium uppercase tracking-wide text-text-muted',
+};
+
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+const classes = cn(sizeMap[level], 'text-text', className);
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>

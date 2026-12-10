@@ -1,0 +1,23 @@
+---
+/**
+ * ThemeToggle — dark/light mode toggle (React island wrapper).
+ *
+ * Props:
+ *   toLightLabel?: string
+ *   toDarkLabel?: string
+ */
+import ThemeToggle from '../interactive/ThemeToggle.tsx';
+
+interface Props {
+  toLightLabel?: string;
+  toDarkLabel?: string;
+}
+
+const { toLightLabel, toDarkLabel } = Astro.props;
+---
+
+<ThemeToggle
+  client:load
+  toLightLabel={toLightLabel}
+  toDarkLabel={toDarkLabel}
+/>

@@ -1,0 +1,37 @@
+---
+/**
+ * StudioStrip — mini about section linking to full Studio page.
+ * 
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import Label from './Label.astro';
+import Heading from './Heading.astro';
+import Body from './Body.astro';
+import Button from './Button.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+
+<section class={cn('py-16 sm:py-26 px-4 sm:px-6 bg-bg-raised', className)}>
+  <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8 text-center">
+    <Label>{t(locale, 'studioStrip.label')}</Label>
+    <Heading level={2}>{t(locale, 'studioStrip.title')}</Heading>
+    <Body muted class="max-w-2xl mx-auto">
+      {t(locale, 'studioStrip.description')}
+    </Body>
+    <div class="pt-4">
+      <Button href={`/${locale === 'en' ? 'en/' : ''}about`} variant="secondary">
+        {t(locale, 'studioStrip.cta')}
+      </Button>
+    </div>
+  </div>
+</section>

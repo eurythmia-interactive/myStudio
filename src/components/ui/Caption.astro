@@ -1,0 +1,17 @@
+---
+/**
+ * Caption — small secondary text for image captions, footnotes.
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const classes = cn('font-sans text-ui-xs text-text-muted', className);
+---
+
+<p class={classes}>
+  <slot />
+</p>

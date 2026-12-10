@@ -1,0 +1,34 @@
+---
+/**
+ * FeaturedProjects — horizontal scroll of project cards with navigation arrows.
+ *
+ * Props:
+ *   projects: { href: string; image: string; category: string; title: string; techStack: string[] }[]
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import SectionHeader from './SectionHeader.astro';
+import FeaturedProjectsReact from '../interactive/FeaturedProjects.tsx';
+
+interface Props {
+  projects: { href: string; image: string; category: string; title: string; techStack: string[] }[];
+  class?: string;
+}
+
+const { projects, class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+
+<section class={cn('py-16 sm:py-section', className)}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
+    <SectionHeader
+      label={t(locale, 'featured.label')}
+      title={t(locale, 'featured.title')}
+      description={t(locale, 'featured.description')}
+    />
+
+    <FeaturedProjectsReact client:load projects={projects} />
+  </div>
+</section>

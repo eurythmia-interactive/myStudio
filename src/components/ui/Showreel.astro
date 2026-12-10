@@ -1,0 +1,53 @@
+---
+/**
+ * Showreel — video showcase section.
+ * 
+ * Props:
+ *   videoSrc?: string — video URL (optional, falls back to poster)
+ *   posterSrc: string — poster image
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import Label from './Label.astro';
+import Heading from './Heading.astro';
+
+interface Props {
+  videoSrc?: string;
+  posterSrc: string;
+  class?: string;
+}
+
+const { videoSrc, posterSrc, class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+
+<section class={cn('py-16 sm:py-section px-4 sm:px-6 bg-bg', className)}>
+  <div class="max-w-6xl mx-auto space-y-8 sm:space-y-12">
+    <div class="space-y-4 text-center">
+      <Label>{t(locale, 'showreel.label')}</Label>
+      <Heading level={2}>{t(locale, 'showreel.title')}</Heading>
+    </div>
+
+    <div class="relative aspect-video bg-bg-raised border border-border overflow-hidden">
+      {videoSrc ? (
+        <video
+          src={videoSrc}
+          poster={posterSrc}
+          autoplay
+          muted
+          loop
+          playsinline
+          class="w-full h-full object-cover"
+        />
+      ) : (
+        <img
+          src={posterSrc}
+          alt={t(locale, 'showreel.title')}
+          class="w-full h-full object-cover"
+        />
+      )}
+    </div>
+  </div>
+</section>

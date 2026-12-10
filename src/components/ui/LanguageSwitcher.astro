@@ -1,0 +1,32 @@
+---
+/**
+ * LanguageSwitcher — EN/ES toggle for the navigation.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import type { Locale } from '@/i18n';
+import { getLocalizedUrl } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const switchLocale: Locale = locale === 'en' ? 'es' : 'en';
+const switchUrl = getLocalizedUrl(currentPath, switchLocale);
+---
+
+<a
+  href={switchUrl}
+  class={cn(
+    'font-mono text-label uppercase tracking-wider px-2.5 py-1 border border-border text-text-muted hover:text-text hover:border-accent transition-colors',
+    className,
+  )}
+>
+  {locale === 'es' ? 'EN' : 'ES'}
+</a>

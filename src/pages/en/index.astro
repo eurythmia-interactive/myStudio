@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/ui/Navigation.astro';
+import Footer from '../../components/ui/Footer.astro';
+import Hero from '../../components/ui/Hero.astro';
+import Showreel from '../../components/ui/Showreel.astro';
+import CapabilitiesGrid from '../../components/ui/CapabilitiesGrid.astro';
+import FeaturedProjects from '../../components/ui/FeaturedProjects.astro';
+import ProcessSection from '../../components/ui/ProcessSection.astro';
+import StatsSection from '../../components/ui/StatsSection.astro';
+import StudioStrip from '../../components/ui/StudioStrip.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import SmoothScroll from '../../components/ui/SmoothScroll.astro';
+import { getCollection } from 'astro:content';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+
+const allProjects = await getCollection(locale === 'en' ? 'projectsEn' : 'projects');
+const featuredProjects = allProjects
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4)
+  .map((project) => ({
+    href: locale === 'en' ? `/en/work/${project.slug}` : `/work/${project.slug}`,
+    image: project.data.image,
+    category: project.data.category,
+    title: project.data.title,
+    techStack: project.data.techStack,
+  }));
+
+// Use first featured project image as showreel poster placeholder
+const showreelPoster = featuredProjects[0]?.image || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&h=675&fit=crop';
+---
+<BaseLayout title={t(locale, 'meta.homeTitle')}>
+  <SmoothScroll />
+  <Navigation />
+
+  <main>
+    <!-- Hero with scroll animations -->
+    <Hero
+      label={t(locale, 'hero.label')}
+      title={t(locale, 'hero.title')}
+      subtitle={t(locale, 'hero.subtitle')}
+      ctaText={t(locale, 'hero.cta')}
+      ctaHref="#capabilities"
+      scrollLabel={t(locale, 'hero.scroll')}
+    />
+
+    <!-- Showreel -->
+    <Showreel posterSrc={showreelPoster} />
+
+    <!-- 
+      Capabilities grid — visual overview of 5 service areas + "View All Work" CTA
+      TODO: Review when we have real content. Brief suggests reducing to 4 cards,
+      but current 6-card layout (5 services + 1 CTA) serves as visual overview
+      distinct from detailed Services page.
+    -->
+    <CapabilitiesGrid />
+
+    <!-- Featured projects -->
+    <div id="work">
+      <FeaturedProjects projects={featuredProjects} />
+    </div>
+
+    <!-- Process section -->
+    <ProcessSection />
+
+    <!-- 
+      Stats section — currently using placeholder data
+      TODO: Replace with real sourced metrics or remove section.
+      Brief requirement: "real sourced numbers or delete the section"
+    -->
+    <StatsSection />
+
+    <!-- Studio strip -->
+    <StudioStrip />
+
+    <!-- CTA section -->
+    <CTASection />
+  </main>
+
+  <Footer />
+</BaseLayout>

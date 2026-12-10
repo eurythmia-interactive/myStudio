@@ -1,0 +1,95 @@
+---
+/**
+ * Navigation — site header with logo, links, language switcher, and mobile menu.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import MobileMenuToggle from '../interactive/MobileMenuToggle.tsx';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+
+<header class={cn(
+  'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
+  'bg-bg/1 backdrop-blur-sm border-b border-transparent',
+  'scrolled:border-border',
+  className
+)}>
+  <nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="font-display text-ui-lg text-text hover:text-accent-ink transition-colors">
+      {t(locale, 'nav.logo')}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden lg:flex items-center space-x-12">
+      <a href="/work" class="nav-link font-mono text-ui-xs uppercase font-semibold text-text-muted hover:text-text transition-colors" data-path="/work">
+        {t(locale, 'nav.work')}
+      </a>
+      <a href="/services" class="nav-link font-mono text-ui-xs uppercase font-semibold text-text-muted hover:text-text transition-colors" data-path="/services">
+        {t(locale, 'nav.services')}
+      </a>
+      <a href="/about" class="nav-link font-mono text-ui-xs uppercase font-semibold text-text-muted hover:text-text transition-colors" data-path="/about">
+        {t(locale, 'nav.about')}
+      </a>
+      <a href="/contact" class="nav-link font-mono text-ui-xs uppercase font-semibold text-text-muted hover:text-text transition-colors" data-path="/contact">
+        {t(locale, 'nav.contact')}
+      </a>
+      <div class="flex items-center gap-4">
+        <ThemeToggle
+          toLightLabel={t(locale, 'theme.toLight')}
+          toDarkLabel={t(locale, 'theme.toDark')}
+        />
+        <LanguageSwitcher locale={locale} />
+        <a
+          href="/contact"
+          class="font-mono text-label uppercase tracking-wider px-4 py-2 border border-accent-ink text-accent-ink hover:bg-accent-ink hover:text-bg transition-colors"
+        >
+          {t(locale, 'nav.cta')}
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="flex items-center gap-2 lg:hidden">
+      <ThemeToggle
+        toLightLabel={t(locale, 'theme.toLight')}
+        toDarkLabel={t(locale, 'theme.toDark')}
+      />
+      <LanguageSwitcher locale={locale} />
+      <MobileMenuToggle
+        client:load
+        homeLabel={t(locale, 'nav.logo')}
+        workLabel={t(locale, 'nav.work')}
+        servicesLabel={t(locale, 'nav.services')}
+        aboutLabel={t(locale, 'nav.about')}
+        contactLabel={t(locale, 'nav.contact')}
+      />
+    </div>
+  </nav>
+
+  <script is:inline>
+    (function() {
+      const path = window.location.pathname;
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        const href = link.getAttribute('data-path');
+        if (path.startsWith(href)) {
+          link.classList.add('text-text');
+          link.classList.remove('text-text-muted');
+        }
+      });
+    })();
+  </script>
+</header>

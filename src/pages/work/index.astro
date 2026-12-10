@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/ui/Navigation.astro';
+import Footer from '../../components/ui/Footer.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import FilterBar from '../../components/ui/FilterBar.astro';
+import SmoothScroll from '../../components/ui/SmoothScroll.astro';
+import { getCollection } from 'astro:content';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+
+const allProjects = await getCollection(locale === 'en' ? 'projectsEn' : 'projects');
+const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+// Extract unique categories
+const categories = [...new Set(sortedProjects.map(p => p.data.category))];
+
+// Prepare projects data for FilterBar
+const projectsData = sortedProjects.map(project => ({
+  slug: project.slug,
+  category: project.data.category,
+  title: project.data.title,
+  image: project.data.image,
+  techStack: project.data.techStack,
+  href: locale === 'en' ? `/en/work/${project.slug}` : `/work/${project.slug}`,
+}));
+---
+<BaseLayout title={t(locale, 'meta.workTitle')}>
+  <SmoothScroll />
+  <Navigation />
+
+  <main class="pt-32 pb-22 px-6">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <SectionHeader
+        label={t(locale, 'work.label')}
+        title={t(locale, 'work.title')}
+        description={t(locale, 'work.description')}
+      />
+
+      <FilterBar
+        categories={categories}
+        projects={projectsData}
+        allLabel={t(locale, 'filter.all')}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

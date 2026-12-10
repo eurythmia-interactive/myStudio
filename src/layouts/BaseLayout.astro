@@ -1,0 +1,171 @@
+---
+/**
+ * BaseLayout.astro
+ * Root layout for the entire site. All pages must use this.
+ * 
+ * Props:
+ *   title: string — the page <title>
+ *   description?: string — meta description (defaults to studio tagline)
+ */
+import '../styles/global.css';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import { getLocalizedUrl } from '@/i18n';
+
+// Self-hosted fonts
+import '@fontsource/fraunces/400.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/700.css';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+const { title, description = t(locale, 'footer.tagline') } = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const canonicalURL = new URL(currentPath, Astro.site ?? Astro.url.origin).href;
+const esUrl = new URL(getLocalizedUrl(currentPath, 'es'), Astro.site ?? Astro.url.origin).href;
+const enUrl = new URL(getLocalizedUrl(currentPath, 'en'), Astro.site ?? Astro.url.origin).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Studio" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_MX' : 'en_US'} />
+    <meta property="og:image" content={`${Astro.site ?? Astro.url.origin}/og-default.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${Astro.site ?? Astro.url.origin}/og-default.png`} />
+
+    <!-- Alternate language links for SEO -->
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <!-- Favicon — dark mode (default) and light mode variants -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
+
+    <!-- Blocking theme script — prevents flash of wrong theme -->
+    <script is:inline>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'light' || (!stored && !prefersDark)) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+
+    <!-- Navigation scroll state — adds .scrolled class to header -->
+    <script is:inline>
+      (function() {
+        window.addEventListener('DOMContentLoaded', () => {
+          const header = document.querySelector('header');
+          if (!header) return;
+          const onScroll = () => {
+            header.classList.toggle('scrolled', window.scrollY > 20);
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        });
+      })();
+    </script>
+
+    <title>{title}</title>
+
+    <!-- JSON-LD structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${canonicalURL}#organization`,
+          'name': 'Studio',
+          'url': Astro.site ?? Astro.url.origin,
+          'logo': {
+            '@type': 'ImageObject',
+            'url': `${Astro.site ?? Astro.url.origin}/favicon.svg`
+          },
+          'description': t(locale, 'footer.tagline'),
+          'sameAs': [
+            'https://linkedin.com',
+            'https://instagram.com',
+            'https://vimeo.com'
+          ],
+          'address': {
+            '@type': 'PostalAddress',
+            'addressLocality': 'Mexico City',
+            'addressCountry': 'MX'
+          }
+        },
+        {
+          '@type': 'Person',
+          '@id': `${canonicalURL}#person`,
+          'name': 'Eduardo Meléndez',
+          'jobTitle': 'Creative Director',
+          'worksFor': {
+            '@id': `${canonicalURL}#organization`
+          },
+          'description': t(locale, 'about.intro'),
+          'sameAs': [
+            'https://linkedin.com'
+          ]
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${canonicalURL}#website`,
+          'url': Astro.site ?? Astro.url.origin,
+          'name': 'Studio',
+          'publisher': {
+            '@id': `${canonicalURL}#organization`
+          },
+          'inLanguage': [locale === 'es' ? 'es-MX' : 'en-US']
+        },
+        {
+          '@type': 'WebPage',
+          '@id': canonicalURL,
+          'url': canonicalURL,
+          'name': title,
+          'description': description,
+          'isPartOf': {
+            '@id': `${canonicalURL}#website`
+          },
+          'about': {
+            '@id': `${canonicalURL}#organization`
+          },
+          'inLanguage': locale === 'es' ? 'es-MX' : 'en-US'
+        }
+      ]
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

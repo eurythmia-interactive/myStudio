@@ -1,0 +1,53 @@
+---
+/**
+ * VideoPlayer — Astro wrapper for React VideoPlayer island.
+ *
+ * Props:
+ *   src: string — video source URL
+ *   poster?: string — poster image URL
+ *   autoPlay?: boolean — defaults to false
+ *   muted?: boolean — defaults to true
+ *   loop?: boolean — defaults to true
+ *   aspectRatio?: 'video' | 'square' — defaults to 'video' (16:9)
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import VideoPlayer from '../interactive/VideoPlayer.tsx';
+
+interface Props {
+  src: string;
+  poster?: string;
+  autoPlay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  aspectRatio?: 'video' | 'square';
+  class?: string;
+}
+
+const {
+  src,
+  poster,
+  autoPlay = false,
+  muted = true,
+  loop = true,
+  aspectRatio = 'video',
+  class: className,
+} = Astro.props;
+
+const aspectClasses = {
+  video: 'aspect-video',
+  square: 'aspect-square',
+};
+---
+
+<div class={cn(aspectClasses[aspectRatio], className)}>
+  <VideoPlayer
+    client:visible
+    src={src}
+    poster={poster}
+    autoPlay={autoPlay}
+    muted={muted}
+    loop={loop}
+    className="w-full h-full"
+  />
+</div>

@@ -1,0 +1,36 @@
+---
+/**
+ * Body — Default sans-serif paragraph text.
+ *
+ * Props:
+ *   size?: 'sm' | 'base' | 'lg' — defaults to 'base'
+ *   muted?: boolean — uses muted text color
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  size?: 'sm' | 'base' | 'lg';
+  muted?: boolean;
+  class?: string;
+}
+
+const { size = 'base', muted = false, class: className } = Astro.props;
+
+const sizeMap = {
+  sm: 'text-ui-sm',
+  base: 'text-ui-base',
+  lg: 'text-ui-lg',
+};
+
+const classes = cn(
+  'font-sans leading-relaxed',
+  sizeMap[size],
+  muted ? 'text-text-muted' : 'text-text',
+  className
+);
+---
+
+<p class={classes}>
+  <slot />
+</p>

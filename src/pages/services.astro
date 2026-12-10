@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/ui/Navigation.astro';
+import Footer from '../components/ui/Footer.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Label from '../components/ui/Label.astro';
+import Heading from '../components/ui/Heading.astro';
+import Body from '../components/ui/Body.astro';
+import Button from '../components/ui/Button.astro';
+import SmoothScroll from '../components/ui/SmoothScroll.astro';
+import { t } from '@/i18n';
+import type { Locale, TranslationKey } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+
+const serviceKeys = ['01', '02', '03', '04', '05'] as const;
+
+const techStacks: Record<string, string[]> = {
+  '01': ['TouchDesigner', 'OpenCV', 'Kinect', 'Custom Sensors'],
+  '02': ['TouchDesigner', 'vvvv', 'Projection Mapping', 'LED'],
+  '03': ['ESP32', 'WLED', 'Arduino', 'Custom PCBs'],
+  '04': ['React', 'Node.js', 'WebSocket', 'RFID'],
+  '05': ['Rapid Prototyping', 'Technical Direction', 'Feasibility Audits'],
+};
+---
+<BaseLayout title={t(locale, 'meta.servicesTitle')}>
+  <SmoothScroll />
+  <Navigation />
+
+  <main class="pt-32 pb-22 px-6">
+    <div class="max-w-7xl mx-auto space-y-22">
+      <SectionHeader
+        label={t(locale, 'services.label')}
+        title={t(locale, 'services.title')}
+        description={t(locale, 'services.description')}
+      />
+
+      <div class="space-y-16">
+        {serviceKeys.map((key) => (
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-t border-border pt-12">
+            <!-- Number -->
+            <div class="lg:col-span-1">
+              <Label>{key}</Label>
+            </div>
+
+            <!-- Content -->
+            <div class="lg:col-span-8 space-y-6">
+              <Heading level={2}>{t(locale, `services.${key}.title` as TranslationKey)}</Heading>
+              <Body size="lg" muted>{t(locale, `services.${key}.description` as TranslationKey)}</Body>
+              <Body>{t(locale, `services.${key}.details` as TranslationKey)}</Body>
+
+              <!-- Tech -->
+              <div class="pt-4">
+                <Label as="p" class="mb-3 block">{t(locale, 'services.coreTech')}</Label>
+                <div class="flex flex-wrap gap-2">
+                  {techStacks[key].map((tech) => (
+                    <span class="font-mono text-ui-xs uppercase tracking-wider px-2.5 py-1 border border-border text-text-muted">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="lg:col-span-3 flex lg:justify-end items-start">
+              <Button href={locale === 'en' ? '/en/contact' : '/contact'} variant="secondary" size="sm">
+                {t(locale, 'services.discussProject')}
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

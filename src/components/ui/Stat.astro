@@ -1,0 +1,26 @@
+---
+/**
+ * Stat — large metric display with label.
+ *
+ * Props:
+ *   value: string — the metric value (e.g., "98%", "12s")
+ *   label: string — description of the metric
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import Heading from './Heading.astro';
+import Label from './Label.astro';
+
+interface Props {
+  value: string;
+  label: string;
+  class?: string;
+}
+
+const { value, label, class: className } = Astro.props;
+---
+
+<div class={cn('flex flex-col space-y-2', className)}>
+  <Heading level={3} class="text-accent-ink">{value}</Heading>
+  <Label>{label}</Label>
+</div>

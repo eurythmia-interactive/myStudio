@@ -1,0 +1,62 @@
+---
+/**
+ * Button — primary interactive atom.
+ *
+ * Props:
+ *   variant?: 'primary' | 'secondary' | 'ghost' — defaults to 'primary'
+ *   size?: 'sm' | 'md' | 'lg' — defaults to 'md'
+ *   href?: string — if provided, renders as <a>
+ *   type?: 'button' | 'submit' | 'reset' — only for <button>
+ *   disabled?: boolean
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  class: className,
+} = Astro.props;
+
+const baseClasses =
+  'inline-flex items-center justify-center font-sans text-ui-sm font-medium tracking-wide uppercase transition-all duration-museum ease-museum focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-40 disabled:pointer-events-none';
+
+const variantClasses = {
+  primary:
+    'bg-accent text-bg-inverse hover:bg-accent-hover',
+  secondary:
+    'bg-transparent text-text border border-border-strong hover:bg-border-subtle',
+  ghost:
+    'bg-transparent text-text hover:text-accent-ink',
+};
+
+const sizeClasses = {
+  sm: 'px-3 py-1.5 text-ui-xs sm:px-4 sm:py-2',
+  md: 'px-4 py-2 sm:px-6 sm:py-3',
+  lg: 'px-6 py-3 text-ui-base sm:px-8 sm:py-4',
+};
+
+const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
+---
+
+{href ? (
+  <a href={href} class={classes} aria-disabled={disabled ? 'true' : undefined}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} disabled={disabled}>
+    <slot />
+  </button>
+)}

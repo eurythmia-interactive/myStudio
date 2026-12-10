@@ -1,0 +1,22 @@
+---
+/**
+ * Mono — monospaced text for technical readouts, code, data.
+ *
+ * Props:
+ *   as?: 'span' | 'code' | 'pre' | 'p'
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  as?: 'span' | 'code' | 'pre' | 'p';
+  class?: string;
+}
+
+const { as: Tag = 'span', class: className } = Astro.props;
+const classes = cn('font-mono text-ui-sm text-text', className);
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>

@@ -1,0 +1,62 @@
+---
+/**
+ * StatsSection — impact numbers.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale, TranslationKey } from '@/i18n';
+import Label from './Label.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+
+const statKeys = ['01', '02', '03', '04'] as const;
+---
+
+<section class={cn('py-20 sm:py-32 px-4 sm:px-6 bg-bg', className)}>
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="mb-16 sm:mb-20 max-w-3xl">
+      <Label class="mb-4 block">{t(locale, 'stats.label')}</Label>
+      <h2 class="font-display text-display-lg text-text mb-6">
+        {t(locale, 'stats.title')}
+      </h2>
+      <p class="font-sans text-ui-lg text-text-muted leading-relaxed">
+        {t(locale, 'stats.description')}
+      </p>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
+      {statKeys.map((key) => (
+        <div class="group">
+          {/* Value */}
+          <div class="mb-3">
+            <span class="font-display text-display-xl text-accent-ink group-hover:text-accent-hover transition-colors duration-500">
+              {t(locale, `stats.${key}.value` as TranslationKey)}
+            </span>
+          </div>
+
+          {/* Label */}
+          <div class="mb-2">
+            <span class="font-mono text-ui-sm uppercase tracking-wider text-text">
+              {t(locale, `stats.${key}.label` as TranslationKey)}
+            </span>
+          </div>
+
+          {/* Description */}
+          <p class="font-sans text-ui-sm text-text-muted leading-relaxed">
+            {t(locale, `stats.${key}.description` as TranslationKey)}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

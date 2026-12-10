@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/ui/Navigation.astro';
+import Footer from '../components/ui/Footer.astro';
+import Heading from '../components/ui/Heading.astro';
+import Body from '../components/ui/Body.astro';
+import Label from '../components/ui/Label.astro';
+import Button from '../components/ui/Button.astro';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+<BaseLayout title={t(locale, 'meta.notFoundTitle')}>
+  <Navigation />
+  <main class="min-h-screen flex items-center justify-center px-6 pt-20">
+    <div class="max-w-2xl text-center space-y-8">
+      <Label>{t(locale, 'notFound.label')}</Label>
+      <Heading level={1}>{t(locale, 'notFound.title')}</Heading>
+      <Body muted>
+        {t(locale, 'notFound.description')}
+      </Body>
+      <div class="pt-4">
+        <Button href="/" variant="primary" size="lg">
+          {t(locale, 'notFound.button')}
+        </Button>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

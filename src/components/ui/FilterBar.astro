@@ -1,0 +1,33 @@
+---
+/**
+ * FilterBar — category filter for work/projects with URL sync
+ * 
+ * Props:
+ *   categories: string[] — available category labels
+ *   projects: Array<{slug, category, title, image, techStack, href}>
+ *   allLabel?: string — label for "all" filter button
+ */
+import FilterBar from '../interactive/FilterBar.tsx';
+
+interface Props {
+  categories: string[];
+  projects: Array<{
+    slug: string;
+    category: string;
+    title: string;
+    image: string;
+    techStack: string[];
+    href: string;
+  }>;
+  allLabel?: string;
+}
+
+const { categories, projects, allLabel } = Astro.props;
+---
+
+<FilterBar
+  client:load
+  categories={categories}
+  projects={projects}
+  allLabel={allLabel}
+/>

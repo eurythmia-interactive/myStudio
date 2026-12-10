@@ -1,0 +1,68 @@
+---
+/**
+ * ProcessSection — 4 steps showing approach.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale, TranslationKey } from '@/i18n';
+import Label from './Label.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+
+const stepKeys = ['01', '02', '03', '04'] as const;
+---
+
+<section class={cn('py-20 sm:py-32 px-4 sm:px-6 bg-bg-raised', className)}>
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="mb-16 sm:mb-20 max-w-3xl">
+      <Label class="mb-4 block">{t(locale, 'process.label')}</Label>
+      <h2 class="font-display text-display-lg text-text mb-6">
+        {t(locale, 'process.title')}
+      </h2>
+      <p class="font-sans text-ui-lg text-text-muted leading-relaxed">
+        {t(locale, 'process.description')}
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
+      {stepKeys.map((key, index) => (
+        <div class="relative">
+          {/* Connector line (hidden on mobile, visible on desktop) */}
+          {index < stepKeys.length - 1 && (
+            <div class="hidden lg:block absolute top-8 left-full w-full h-px bg-border -translate-x-8 z-0" />
+          )}
+
+          {/* Step content */}
+          <div class="relative z-10">
+            {/* Number */}
+            <div class="mb-6">
+              <span class="font-mono text-display-md text-accent-ink">
+                {key}
+              </span>
+            </div>
+
+            {/* Title */}
+            <h3 class="font-display text-display-sm text-text mb-4">
+              {t(locale, `process.${key}.title` as TranslationKey)}
+            </h3>
+
+            {/* Description */}
+            <p class="font-sans text-ui-base text-text-muted leading-relaxed">
+              {t(locale, `process.${key}.description` as TranslationKey)}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

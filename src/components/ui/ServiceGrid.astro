@@ -1,0 +1,43 @@
+---
+/**
+ * ServiceGrid — grid of service category cards.
+ *
+ * Props:
+ *   services: { number: string; title: string; description: string }[]
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import SectionHeader from './SectionHeader.astro';
+import Label from './Label.astro';
+import Heading from './Heading.astro';
+import Body from './Body.astro';
+
+interface Props {
+  services: { number: string; title: string; description: string }[];
+  class?: string;
+}
+
+const { services, class: className } = Astro.props;
+---
+
+<section class={cn('py-16 sm:py-section px-4 sm:px-6', className)}>
+  <div class="max-w-7xl mx-auto space-y-16 sm:space-y-22">
+    <SectionHeader
+      label="01 — Services"
+      title="What I build"
+      description="Five core capabilities — from concept to deployment."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {services.map((service, index) => (
+        <div class="group p-6 sm:p-8 border border-border hover:border-border-strong transition-all duration-museum ease-museum space-y-4">
+          <Label>{service.number}</Label>
+          <Heading level={3} class="group-hover:text-accent-ink transition-colors duration-fast ease-museum">
+            {service.title}
+          </Heading>
+          <Body muted>{service.description}</Body>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

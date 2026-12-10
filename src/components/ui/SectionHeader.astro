@@ -1,0 +1,37 @@
+---
+/**
+ * SectionHeader — reusable section introduction.
+ *
+ * Props:
+ *   label: string — small uppercase category label (e.g., "01 — Services")
+ *   title: string — main heading
+ *   description?: string — optional paragraph below heading
+ *   align?: 'left' | 'center' — defaults to 'left'
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import Label from './Label.astro';
+import Heading from './Heading.astro';
+import Body from './Body.astro';
+
+interface Props {
+  label: string;
+  title: string;
+  description?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const { label, title, description, align = 'left', class: className } = Astro.props;
+
+const alignClasses = {
+  left: 'text-left items-start',
+  center: 'text-center items-center',
+};
+---
+
+<div class={cn('flex flex-col space-y-3 sm:space-y-4 max-w-3xl', alignClasses[align], className)}>
+  <Label>{label}</Label>
+  <Heading level={2}>{title}</Heading>
+  {description && <Body muted>{description}</Body>}
+</div>

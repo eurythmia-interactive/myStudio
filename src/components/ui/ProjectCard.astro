@@ -1,0 +1,66 @@
+---
+/**
+ * ProjectCard — portfolio project tile.
+ *
+ * Props:
+ *   href: string — link to project detail page
+ *   image: string — path to thumbnail image
+ *   category: string — category label (e.g., "01 — Playgrounds")
+ *   title: string — project title
+ *   techStack: string[] — array of tech names
+ *   aspectRatio?: 'video' | 'square' — defaults to 'video' (16:9)
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import Label from './Label.astro';
+import Heading from './Heading.astro';
+import TechStack from './TechStack.astro';
+
+interface Props {
+  href: string;
+  image: string;
+  category: string;
+  title: string;
+  techStack: string[];
+  aspectRatio?: 'video' | 'square';
+  class?: string;
+}
+
+const {
+  href,
+  image,
+  category,
+  title,
+  techStack,
+  aspectRatio = 'video',
+  class: className,
+} = Astro.props;
+
+const aspectClasses = {
+  video: 'aspect-video',
+  square: 'aspect-square',
+};
+---
+
+<a href={href} class={cn('group block space-y-3 sm:space-y-4', className)}>
+  <div class={cn(
+    'relative overflow-hidden bg-bg-raised border border-border transition-all duration-museum ease-museum',
+    'group-hover:border-border-strong',
+    aspectClasses[aspectRatio]
+  )}>
+    <img
+      src={image}
+      alt={title}
+      class="w-full h-full object-cover transition-transform duration-museum ease-museum group-hover:scale-105"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="space-y-1.5 sm:space-y-2">
+    <Label>{category}</Label>
+    <Heading level={4} class="group-hover:text-accent-ink transition-colors duration-fast ease-museum">
+      {title}
+    </Heading>
+    <TechStack items={techStack} />
+  </div>
+</a>

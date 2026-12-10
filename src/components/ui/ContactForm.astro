@@ -1,0 +1,77 @@
+---
+/**
+ * ContactForm — full contact form with mailto fallback.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import SectionHeader from './SectionHeader.astro';
+import ContactForm from '../interactive/ContactForm.tsx';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+
+const projectTypeOptions = [
+  { value: 'activaciones', label: t(locale, 'contactForm.projectType.activaciones') },
+  { value: 'mundos', label: t(locale, 'contactForm.projectType.mundos') },
+  { value: 'electronica', label: t(locale, 'contactForm.projectType.electronica') },
+  { value: 'phygital', label: t(locale, 'contactForm.projectType.phygital') },
+  { value: 'direccion', label: t(locale, 'contactForm.projectType.direccion') },
+  { value: 'otro', label: t(locale, 'contactForm.projectType.otro') },
+];
+
+const timelineOptions = [
+  { value: 'urgent', label: t(locale, 'contactForm.timeline.urgent') },
+  { value: 'short', label: t(locale, 'contactForm.timeline.short') },
+  { value: 'medium', label: t(locale, 'contactForm.timeline.medium') },
+  { value: 'flexible', label: t(locale, 'contactForm.timeline.flexible') },
+];
+
+const budgetOptions = [
+  { value: '100k', label: t(locale, 'contactForm.budget.100k') },
+  { value: '100-300k', label: t(locale, 'contactForm.budget.100-300k') },
+  { value: '300-800k', label: t(locale, 'contactForm.budget.300-800k') },
+  { value: '800k+', label: t(locale, 'contactForm.budget.800k+') },
+  { value: 'tbd', label: t(locale, 'contactForm.budget.tbd') },
+];
+---
+
+<section class={cn('py-16 sm:py-section px-4 sm:px-6', className)}>
+  <div class="max-w-3xl mx-auto space-y-12 sm:space-y-16">
+    <SectionHeader
+      label={t(locale, 'contactForm.label')}
+      title={t(locale, 'contactForm.title')}
+      description={t(locale, 'contactForm.description')}
+      align="center"
+    />
+
+    <ContactForm
+      client:load
+      nameLabel={t(locale, 'contactForm.nameLabel')}
+      namePlaceholder={t(locale, 'contactForm.namePlaceholder')}
+      emailLabel={t(locale, 'contactForm.emailLabel')}
+      emailPlaceholder={t(locale, 'contactForm.emailPlaceholder')}
+      messageLabel={t(locale, 'contactForm.messageLabel')}
+      messagePlaceholder={t(locale, 'contactForm.messagePlaceholder')}
+      projectTypeLabel={t(locale, 'contactForm.projectTypeLabel')}
+      projectTypePlaceholder={t(locale, 'contactForm.projectTypePlaceholder')}
+      projectTypeOptions={projectTypeOptions}
+      timelineLabel={t(locale, 'contactForm.timelineLabel')}
+      timelinePlaceholder={t(locale, 'contactForm.timelinePlaceholder')}
+      timelineOptions={timelineOptions}
+      budgetLabel={t(locale, 'contactForm.budgetLabel')}
+      budgetPlaceholder={t(locale, 'contactForm.budgetPlaceholder')}
+      budgetOptions={budgetOptions}
+      privacyLabel={t(locale, 'contactForm.privacyLabel')}
+      privacyLink={t(locale, 'contactForm.privacyLink')}
+      submitLabel={t(locale, 'contactForm.submit')}
+    />
+  </div>
+</section>

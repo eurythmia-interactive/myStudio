@@ -1,0 +1,88 @@
+---
+/**
+ * Input — text field with bottom-border styling.
+ *
+ * Props:
+ *   label: string — visible label above the input
+ *   name: string — form field name
+ *   id?: string — defaults to name
+ *   type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'number'
+ *   placeholder?: string
+ *   required?: boolean
+ *   disabled?: boolean
+ *   value?: string
+ *   error?: string — if provided, shows error state and message
+ *   helper?: string — helper text below input (hidden when error is shown)
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  label: string;
+  name: string;
+  id?: string;
+  type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'number';
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  value?: string;
+  error?: string;
+  helper?: string;
+  class?: string;
+}
+
+const {
+  label,
+  name,
+  id = name,
+  type = 'text',
+  placeholder,
+  required = false,
+  disabled = false,
+  value,
+  error,
+  helper,
+  class: className,
+} = Astro.props;
+
+const inputClasses = cn(
+  'w-full bg-transparent font-sans text-ui-base text-text py-3',
+  'border-b border-border transition-colors duration-fast ease-museum',
+  'placeholder:text-text-muted/50',
+  'focus:outline-none focus:border-accent',
+  error && 'border-red-500 focus:border-red-500',
+  disabled && 'opacity-40 cursor-not-allowed'
+);
+---
+
+<div class={cn('space-y-2', className)}>
+  <label for={id} class="block font-mono text-label uppercase text-text-muted">
+    {label}
+    {required && <span class="text-accent-ink ml-1">*</span>}
+  </label>
+
+  <input
+    id={id}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    required={required}
+    disabled={disabled}
+    value={value}
+    class={inputClasses}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={error ? `${id}-error` : helper ? `${id}-helper` : undefined}
+  />
+
+  {error && (
+    <p id={`${id}-error`} class="font-sans text-ui-xs text-red-400" role="alert">
+      {error}
+    </p>
+  )}
+
+  {!error && helper && (
+    <p id={`${id}-helper`} class="font-sans text-ui-xs text-text-muted">
+      {helper}
+    </p>
+  )}
+</div>

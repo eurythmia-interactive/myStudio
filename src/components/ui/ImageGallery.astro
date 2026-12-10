@@ -1,0 +1,32 @@
+---
+/**
+ * ImageGallery — horizontal scroll gallery with CSS scroll-snap.
+ *
+ * Props:
+ *   images: { src: string; alt: string }[] — array of image objects
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  images: { src: string; alt: string }[];
+  class?: string;
+}
+
+const { images, class: className } = Astro.props;
+---
+
+<div class={cn('overflow-x-auto scrollbar-hide snap-x snap-mandatory', className)}>
+  <div class="flex gap-6">
+    {images.map((image, index) => (
+      <div class="flex-shrink-0 w-[80vw] md:w-[60vw] lg:w-[40vw] snap-start">
+        <img
+          src={image.src}
+          alt={image.alt}
+          class="w-full h-auto object-cover"
+          loading="lazy"
+        />
+      </div>
+    ))}
+  </div>
+</div>

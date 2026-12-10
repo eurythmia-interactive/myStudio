@@ -1,0 +1,70 @@
+---
+/**
+ * Footer — site footer with logo, links, social, copyright.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import Label from './Label.astro';
+import Link from './Link.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+const year = new Date().getFullYear();
+---
+
+<footer class={cn('border-t border-border bg-bg', className)}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 sm:gap-12 mb-12 sm:mb-16">
+      <!-- Logo & Tagline -->
+      <div class="md:col-span-2 space-y-4">
+        <a href="/" class="font-display text-ui-lg text-text hover:text-accent-ink transition-colors">
+          {t(locale, 'nav.logo')}
+        </a>
+        <p class="font-sans text-ui-base text-text-muted max-w-md">
+          {t(locale, 'footer.tagline')}
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="space-y-4">
+        <Label>{t(locale, 'footer.navigate')}</Label>
+        <nav class="flex flex-col space-y-3">
+          <Link href="/services">{t(locale, 'nav.services')}</Link>
+          <Link href="/work">{t(locale, 'nav.work')}</Link>
+          <Link href="/contact">{t(locale, 'nav.contact')}</Link>
+        </nav>
+      </div>
+
+      <!-- Social -->
+      <div class="space-y-4">
+        <Label>{t(locale, 'footer.connect')}</Label>
+        <nav class="flex flex-col space-y-3">
+          <Link href="https://linkedin.com" external>LinkedIn</Link>
+          <Link href="https://instagram.com" external>Instagram</Link>
+          <Link href="https://vimeo.com" external>Vimeo</Link>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Copyright & Privacy -->
+    <div class="pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <p class="font-mono text-ui-xs text-text-muted">
+        © {year} {t(locale, 'nav.logo')}. {t(locale, 'footer.rights')}
+      </p>
+      <a
+        href={locale === 'en' ? '/en/privacy' : '/privacidad'}
+        class="font-mono text-ui-xs text-text-muted hover:text-text transition-colors"
+      >
+        {t(locale, 'footer.privacy')}
+      </a>
+    </div>
+  </div>
+</footer>

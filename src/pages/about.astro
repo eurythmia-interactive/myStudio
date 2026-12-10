@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/ui/Navigation.astro';
+import Footer from '../components/ui/Footer.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Heading from '../components/ui/Heading.astro';
+import Body from '../components/ui/Body.astro';
+import Label from '../components/ui/Label.astro';
+import Button from '../components/ui/Button.astro';
+import SmoothScroll from '../components/ui/SmoothScroll.astro';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+<BaseLayout title={t(locale, 'meta.aboutTitle')}>
+  <SmoothScroll />
+  <Navigation />
+
+  <main class="pt-32 pb-22 px-6">
+    <div class="max-w-5xl mx-auto space-y-22">
+      <!-- Introduction -->
+      <section class="space-y-8">
+        <Label>{t(locale, 'about.label')}</Label>
+        <Heading level={1}>{t(locale, 'about.title')}</Heading>
+        <Body size="lg" muted>
+          {t(locale, 'about.intro')}
+        </Body>
+      </section>
+
+      <!-- Background -->
+      <section class="space-y-6">
+        <Heading level={2}>{t(locale, 'about.background.title')}</Heading>
+        <Body>
+          {t(locale, 'about.background.p1')}
+        </Body>
+        <Body>
+          {t(locale, 'about.background.p2')}
+        </Body>
+      </section>
+
+      <!-- Philosophy -->
+      <section class="space-y-6">
+        <Heading level={2}>{t(locale, 'about.philosophy.title')}</Heading>
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <Label>{t(locale, 'about.philosophy.01.label')}</Label>
+            <Body>
+              {t(locale, 'about.philosophy.01.text')}
+            </Body>
+          </div>
+          <div class="space-y-2">
+            <Label>{t(locale, 'about.philosophy.02.label')}</Label>
+            <Body>
+              {t(locale, 'about.philosophy.02.text')}
+            </Body>
+          </div>
+          <div class="space-y-2">
+            <Label>{t(locale, 'about.philosophy.03.label')}</Label>
+            <Body>
+              {t(locale, 'about.philosophy.03.text')}
+            </Body>
+          </div>
+        </div>
+      </section>
+
+      <!-- Approach -->
+      <section class="space-y-6">
+        <Heading level={2}>{t(locale, 'about.approach.title')}</Heading>
+        <Body>
+          {t(locale, 'about.approach.p1')}
+        </Body>
+        <Body>
+          {t(locale, 'about.approach.p2')}
+        </Body>
+      </section>
+
+      <!-- CTA -->
+      <section class="pt-8 border-t border-border">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <Heading level={3}>{t(locale, 'about.cta.title')}</Heading>
+            <Body muted>{t(locale, 'about.cta.description')}</Body>
+          </div>
+          <Button href={locale === 'en' ? '/en/contact' : '/contact'} variant="primary" size="lg">
+            {t(locale, 'about.cta.button')}
+          </Button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

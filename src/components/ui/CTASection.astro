@@ -1,0 +1,50 @@
+---
+/**
+ * CTASection — final call-to-action.
+ *
+ * Props:
+ *   class?: string
+ */
+import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
+import type { Locale } from '@/i18n';
+import Button from './Button.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? 'es') as Locale;
+---
+
+<section class={cn('py-20 sm:py-32 px-4 sm:px-6 bg-bg-raised', className)}>
+  <div class="max-w-4xl mx-auto text-center">
+    <!-- Headline -->
+    <h2 class="font-display text-display-lg text-text mb-6">
+      {t(locale, 'cta.title')}
+    </h2>
+
+    <!-- Description -->
+    <p class="font-sans text-ui-lg text-text-muted leading-relaxed mb-12 max-w-2xl mx-auto">
+      {t(locale, 'cta.description')}
+    </p>
+
+    {/* CTA buttons */}
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <Button href="/contact" variant="primary" size="lg">
+        {t(locale, 'cta.primary')}
+      </Button>
+      <Button href="/work" variant="secondary" size="lg">
+        {t(locale, 'cta.secondary')}
+      </Button>
+    </div>
+
+    {/* Additional info */}
+    <div class="mt-12 pt-12 border-t border-border">
+      <p class="font-sans text-ui-sm text-text-muted">
+        {t(locale, 'cta.location')}
+      </p>
+    </div>
+  </div>
+</section>
